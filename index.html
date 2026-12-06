@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Soal Sejarah — Kelas X (40 Soal)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --surface: #fffdf9;
+      --surface-alt: #ece7dc;
+      --ink: #182026;
+      --muted: #596570;
+      --line: #d8d1c3;
+      --accent: #9a3412;
+      --accent-soft: #fef2f2;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --ok-border: #86efac;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --err-border: #fca5a5;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 10px 30px rgba(24, 32, 38, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(154, 52, 18, 0.07), transparent 42%),
+        radial-gradient(circle at 88% 15%, rgba(180, 83, 9, 0.07), transparent 38%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 253, 249, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #9a3412, #b45309);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .score-hud {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hud-pill {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 7px 13px;
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      font-size: 0.84rem;
+    }
+
+    .hud-pill span { color: var(--muted); font-size: 0.75rem; }
+    .hud-pill strong { font-family: 'JetBrains Mono', monospace; font-size: 0.98rem; }
+
+    .score-100 {
+      background: var(--accent-soft);
+      border-color: #fca5a5;
+    }
+
+    .score-100 strong { color: var(--accent); font-size: 1.08rem; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .progress-strip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .progress-bar-track {
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #9a3412, #b45309);
+      transition: width 0.3s ease;
+      border-radius: 999px;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 20px;
+      scrollbar-width: thin;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover { border-color: var(--accent); }
+    .filter-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 295px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .nav-card { position: static !important; }
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .q-badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .q-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .q-type {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #9a3412;
+      background: #fef2f2;
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+    }
+
+    .q-topic {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--warn);
+      background: var(--warn-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .q-prompt {
+      font-size: 1.04rem;
+      font-weight: 600;
+      margin: 0 0 18px;
+      color: var(--ink);
+      white-space: pre-line;
+    }
+
+    .options-list { display: grid; gap: 10px; }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.1s ease;
+    }
+
+    .option-btn:hover:not(:disabled) { border-color: var(--accent); background: #fffaf7; }
+    .option-btn:disabled { cursor: default; }
+
+    .opt-key {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 0.84rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--surface-alt);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: #0f3d20; }
+    .option-btn.correct .opt-key { background: var(--ok); color: #fff; }
+    .option-btn.wrong { background: var(--err-bg); border-color: var(--err); color: #5c1010; }
+    .option-btn.wrong .opt-key { background: var(--err); color: #fff; }
+    .option-btn.dimmed { opacity: 0.65; }
+
+    .feedback-box {
+      margin-top: 18px;
+      padding: 15px 17px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      display: none;
+    }
+
+    .feedback-box.show { display: block; animation: fadeIn 0.2s ease; }
+    .feedback-box.is-correct { background: var(--ok-bg); border-color: var(--ok-border); color: #144324; }
+    .feedback-box.is-wrong { background: var(--err-bg); border-color: var(--err-border); color: #581212; }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feedback-desc { margin: 0; font-size: 0.92rem; line-height: 1.65; }
+
+    .q-footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) { background: var(--surface-alt); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: #7c2d12; }
+    .btn-danger-outline { color: var(--err); border-color: #fecaca; background: #fff8f8; }
+
+    .nav-card {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-card h2 { margin: 0 0 10px; font-size: 0.9rem; font-weight: 700; }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+      max-height: 330px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .q-dot {
+      height: 32px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .q-dot.current { outline: 2px solid var(--ink); outline-offset: 1px; }
+    .q-dot.ans-ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+    .q-dot.ans-err { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+
+    .legend { display: grid; gap: 6px; font-size: 0.76rem; color: var(--muted); margin-bottom: 14px; }
+    .legend-item { display: flex; align-items: center; gap: 8px; }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--line); }
+
+    .summary-card {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .summary-card.show { display: block; }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+
+    .stat-box { background: var(--surface-alt); border-radius: var(--radius-md); padding: 14px; }
+    .stat-box small { display: block; color: var(--muted); font-size: 0.78rem; }
+    .stat-box strong { font-family: 'JetBrains Mono', monospace; font-size: 1.35rem; }
+
+    .topic-breakdown { display: grid; gap: 8px; }
+
+    .topic-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: #faf8f3;
+      border: 1px solid var(--line);
+      font-size: 0.86rem;
+      gap: 10px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">SEJ</div>
+        <div>
+          <h1>Latihan Soal Sejarah — Kelas X</h1>
+          <p>40 Soal (Pengantar Ilmu Sejarah, Tradisi Lisan, Folklor, & Penelitian Sejarah) • Skala Nilai 0–100</p>
+        </div>
+      </div>
+
+      <div class="score-hud">
+        <div class="hud-pill">
+          <span>Benar</span>
+          <strong id="hudCorrect">0/40</strong>
+        </div>
+        <div class="hud-pill">
+          <span>Salah</span>
+          <strong id="hudWrong" style="color: var(--err);">0</strong>
+        </div>
+        <div class="hud-pill score-100">
+          <span>Skor</span>
+          <strong id="hudScore">0 / 100</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="progress-strip">
+      <div class="progress-meta">
+        <span id="progressText">Dijawab: 0 dari 40 soal (0%)</span>
+        <span id="gradeLabel">Perbandingan Nilai: 0 / 100</span>
+      </div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+    </section>
+
+    <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter Materi Sejarah"></div>
+
+    <div class="main-grid">
+      <section class="question-card" id="questionCard">
+        <div class="q-header">
+          <div class="q-badges">
+            <span class="q-num" id="qNum">Soal 1 / 40</span>
+            <span class="q-type" id="qType">Pilihan Ganda</span>
+          </div>
+          <span class="q-topic" id="qTopic">Materi</span>
+        </div>
+        <p class="q-prompt" id="qPrompt">Memuat soal...</p>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="feedback-box" id="feedbackBox" aria-live="polite">
+          <div class="feedback-title" id="feedbackTitle"></div>
+          <p class="feedback-desc" id="feedbackDesc"></p>
+        </div>
+
+        <div class="q-footer">
+          <button class="btn" id="prevBtn" type="button">← Sebelumnya</button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn" id="summaryToggleBtn" type="button">Rekap Nilai (0/100)</button>
+            <button class="btn btn-primary" id="nextBtn" type="button">Berikutnya →</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="nav-card">
+        <h2>Navigasi 40 Soal</h2>
+        <div class="q-grid" id="qGrid"></div>
+        <div class="legend">
+          <div class="legend-item"><span class="swatch" style="background:var(--ok-bg);border-color:var(--ok);"></span> Jawaban Benar</div>
+          <div class="legend-item"><span class="swatch" style="background:var(--err-bg);border-color:var(--err);"></span> Jawaban Salah</div>
+          <div class="legend-item"><span class="swatch" style="background:var(--surface);"></span> Belum Dijawab</div>
+        </div>
+        <button class="btn btn-danger-outline" id="resetBtn" type="button" style="width:100%;">Ulangi dari Awal</button>
+      </aside>
+    </div>
+
+    <section class="summary-card" id="summaryCard">
+      <h2 style="margin:0 0 6px;">Rekapitulasi &amp; Perbandingan Skor (0 / 100)</h2>
+      <p style="margin:0; color:var(--muted); font-size:0.9rem;">
+        Rumus nilai: <code>(Jumlah Benar ÷ 40) × 100</code>. Nilai diperbarui seketika setiap kali kamu menjawab soal.
+      </p>
+
+      <div class="summary-grid">
+        <div class="stat-box">
+          <small>Skor Akhir (Skala 100)</small>
+          <strong id="sumScore100" style="color:var(--accent);">0.0 / 100</strong>
+        </div>
+        <div class="stat-box">
+          <small>Ketepatan Jawaban</small>
+          <strong id="sumRatio">0 / 40</strong>
+        </div>
+        <div class="stat-box">
+          <small>Predikat Capaian</small>
+          <strong id="sumPredicate">Belum Mulai</strong>
+        </div>
+      </div>
+
+      <h3 style="margin:0 0 10px; font-size:0.95rem;">Capaian per Topik Materi Sejarah</h3>
+      <div class="topic-breakdown" id="topicBreakdown"></div>
+    </section>
+  </main>
+
+  <script>
+    const TOPICS = [
+      { id: "all", label: "Semua Materi (40)" },
+      { id: "pengantar", label: "1. Pengantar Ilmu Sejarah (1–12)" },
+      { id: "tradisi", label: "2. Tradisi Sejarah & Folklor (13–29)" },
+      { id: "penelitian", label: "3. Penelitian & Metodologi Sejarah (30–40)" }
+    ];
+
+    const QUESTIONS = [
+      // BAGIAN 1: Pengantar Ilmu Sejarah (No. 1 - 12)[span_7](start_span)[span_7](end_span)[span_8](start_span)[span_8](end_span)[span_9](start_span)[span_9](end_span)
+      {
+        id: 1,
+        type: "Pilihan Ganda",
+        topic: "pengantar",
+        topicLabel: "1. Pengertian & Hakikat Sejarah",
+        prompt: "Istilah sejarah berasal dari bahasa Arab, yaitu syajaratun yang artinya...",
+        options: [
+          "Tumbuhan",
+          "Pohon",
+          "Rantai",
+          "Tanaman"
+        ],
+        answer: 1,
+        explanation: "Kata sejarah berasal dari bahasa Arab syajaratun yang berarti pohon[span_10](start_span)[span_10](end_span)."
+      },
+      {
+        id: 2,
+        type: "Pilihan Ganda",
+        topic: "pengantar",
+        topicLabel: "1. Pengertian & Hakikat Sejarah",
+        prompt: "Filsuf Romawi yang mengatakan bahwa 'Sejarah adalah guru kehidupan' (historia magistra vitae) ialah...",
+        options: [
+          "Aristoteles",
+          "Cicero",
+          "Thales",
+          "Herodotus"
+        ],
+        answer: 1,
+        explanation: "Filsuf Romawi Cicero menyatakan bahwa sejarah adalah guru kehidupan[span_11](start_span)[span_11](end_span)."
+      },
+      {
+        id: 3,
+        type: "Pilihan Ganda",
+        topic: "pengantar",
+        topicLabel: "1. Pengertian & Hakikat Sejarah",
+        prompt: "Secara praktis, kata sejarah sering dipahami dalam empat pengertian ruang lingkup, yaitu sebagai...",
+        options: [
+          "Mitos, dongeng, kisah, dan kronik",
+          "Cerita, legenda, dongeng, dan babad",
+          "Kisah, ilmu, cerita rakyat, dan kronik",
+          "Peristiwa, kisah, ilmu, dan seni"
+        ],
+        answer: 3,
+        explanation: "Secara praktis, sejarah dipahami dalam empat ruang lingkup utama yaitu sebagai peristiwa, kisah, ilmu, dan seni[span_12](start_span)[span_12](end_span)."
+      },
+      {
+        id: 4,
+        type: "Pilihan Ganda",
+        topic: "pengantar",
+        topicLabel: "1. Pengertian & Hakikat Sejarah",
+        prompt: "Perhatikan informasi berikut:\n1) Penafsiran ilmu sejarah bersifat objektif dalam arti dapat dibuktikan kebenarannya\n2) Sejarah menceritakan peristiwa yang benar-benar terjadi\n3) Sejarah menceritakan peristiwa-peristiwa masa lampau\n\nBerdasarkan informasi tersebut, ciri-ciri sejarah sebagai ilmu adalah...",
+        options: [
+          "1), 2), dan 3)",
+          "1) dan 2) saja",
+          "2) dan 3) saja",
+          "Semua benar"
+        ],
+        answer: 0,
+        explanation: "Ciri-ciri sejarah sebagai ilmu meliputi penafsiran objektif, menceritakan peristiwa yang benar-benar terjadi, dan membahas masa lampau[span_13](start_span)[span_13](end_span)."
+      },
+      {
+        id: 5,
+        type: "Pilihan Ganda",
+        topic: "pengantar",
+        topicLabel: "1. Pengertian & Hakikat Sejarah",
+        prompt: "Sejarah dapat dipandang sebagai karya seni. Maksudnya adalah...",
+        options: [
+          "Mirip sekali dengan dongeng fiktif",
+          "Merupakan karya seniman lukis",
+          "Penyimpulan dan penulisan peristiwa sejarah erat dengan kaidah dan keindahan bahasa",
+          "Tidak memerlukan metode ilmiah sama sekali"
+        ],
+        answer: 2,
+        explanation: "Sejarah sebagai seni berarti penulisan dan pengisahan sejarah memerlukan kaidah, imajinasi, dan keindahan bahasa[span_14](start_span)[span_14](end_span)[span_15](start_span)[span_15](end_span)."
+      },
+      {
+        id: 6,
+        type: "Pilihan Ganda",
+        topic: "pengantar",
+        topicLabel: "1. Pengertian & Hakikat Sejarah",
+        prompt: "Seorang guru yang sedang menjelaskan peristiwa Perang Padri di depan kelas bisa digolongkan dalam proses sejarah sebagai...",
+        options: [
+          "Ilmu",
+          "Peristiwa",
+          "Seni",
+          "Kisah"
+        ],
+        answer: 3,
+        explanation: "Penjelasan atau penceritaan kembali peristiwa oleh guru di kelas dikategorikan sebagai sejarah sebagai kisah[span_16](start_span)[span_16](end_span)."
+      },
+      {
+        id: 7,
+        type: "Pilihan Ganda",
+        topic: "pengantar",
+        topicLabel: "1. Pengertian & Hakikat Sejarah",
+        prompt: "Pembuatan kronologi dilakukan dengan tujuan berikut, KECUALI...",
+        options: [
+          "Agar kejadian berurutan secara teratur",
+          "Memudahkan pemahaman sejarah",
+          "Memenuhi syarat mutlak birokrasi penelitian administratif",
+          "Memudahkan adanya hubungan sebab dan akibat"
+        ],
+        answer: 2,
+        explanation: "Kronologi bertujuan agar peristiwa berurutan, mudah dipahami, dan melihat hubungan sebab-akibat, bukan semata-mata memenuhi birokrasi[span_17](start_span)[span_17](end_span)."
+      },
+      {
+        id: 8,
+        type: "Pilihan Ganda",
+        topic: "pengantar",
+        topicLabel: "1. Pengertian & Hakikat Sejarah",
+        prompt: "Ilmu bantu sejarah yang mempelajari mengenai tulisan-tulisan kuna (prasasti) disebut...",
+        options: [
+          "Arkeologi",
+          "Geologi",
+          "Epigrafi",
+          "Filologi"
+        ],
+        answer: 2,
+        explanation: "Epigrafi adalah ilmu bantu yang mempelajari tulisan kuno pada prasasti[span_18](start_span)[span_18](end_span)."
+      },
+      {
+        id: 9,
+        type: "Pilihan Ganda",
+        topic: "pengantar",
+        topicLabel: "2. Nilai Guna Sejarah",
+        prompt: "Sejarah memberikan pelajaran bagaimana hari ini dikelola dan bagaimana hari esok dirancang agar tidak mengulangi kesalahan masa lalu. Hal ini menunjukkan sejarah memiliki nilai...",
+        options: [
+          "Edukatif",
+          "Inspiratif",
+          "Rekreatif",
+          "Persuasif"
+        ],
+        answer: 0,
+        explanation: "Kegunaan edukatif berarti sejarah memberikan pelajaran dan hikmah untuk membimbing masa depan[span_19](start_span)[span_19](end_span)."
+      },
+      {
+        id: 10,
+        type: "Pilihan Ganda",
+        topic: "pengantar",
+        topicLabel: "2. Nilai Guna Sejarah",
+        prompt: "Membaca buku sejarah dan melihat peninggalan masa lalu yang unik dapat menggugah rasa estetika dan kekaguman terhadap peradaban manusia. Sehubungan dengan itu sejarah memiliki nilai...",
+        options: [
+          "Edukatif",
+          "Inspiratif",
+          "Rekreatif",
+          "Manipulatif"
+        ],
+        answer: 2,
+        explanation: "Nilai rekreatif memberikan hiburan dan kepuasan estetik melalui penjelajahan masa lalu[span_20](start_span)[span_20](end_span)."
+      },
+      {
+        id: 11,
+        type: "Pilihan Ganda",
+        topic: "pengantar",
+        topicLabel: "2. Nilai Guna Sejarah",
+        prompt: "Berikut ini yang TIDAK termasuk kegunaan sejarah adalah...",
+        options: [
+          "Memberi nilai edukatif",
+          "Memberi inspirasi",
+          "Memberi kesenangan / rekreasi",
+          "Menghafalkan tahun-tahun dalam sejarah di luar kepala"
+        ],
+        answer: 3,
+        explanation: "Sejarah bukan sekadar menghafal tahun, melainkan memahami makna dan nilai gunanya[span_21](start_span)[span_21](end_span)[span_22](start_span)[span_22](end_span)."
+      },
+      {
+        id: 12,
+        type: "Pilihan Ganda",
+        topic: "pengantar",
+        topicLabel: "2. Nilai Guna Sejarah",
+        prompt: "Cara masyarakat Indonesia yang belum mengenal tulisan dalam merekam dan mewariskan masa lalunya adalah...",
+        options: [
+          "Melalui ingatan kolektif dalam bentuk tradisi lisan",
+          "Membangun prasasti batu tulis",
+          "Menulis naskah daun lontar",
+          "Membuat dokumen arsip digital"
+        ],
+        answer: 0,
+        explanation: "Masyarakat prasejarah mewariskan masa lalu melalui tradisi lisan dan ingatan kolektif[span_23](start_span)[span_23](end_span)."
+      },
+
+      // BAGIAN 2: Tradisi Sejarah & Folklor (No. 13 - 29)[span_24](start_span)[span_24](end_span)[span_25](start_span)[span_25](end_span)[span_26](start_span)[span_26](end_span)
+      {
+        id: 13,
+        type: "Pilihan Ganda",
+        topic: "tradisi",
+        topicLabel: "3. Tradisi Lisan",
+        prompt: "Sebagai sebuah sumber sejarah, tradisi lisan memiliki fungsi penting bagi masyarakat, KECUALI...",
+        options: [
+          "Melukiskan kondisi fakta mental masyarakat",
+          "Menunjukkan keturunannya yang berasal langsung dari dewa-dewi kahyangan",
+          "Merupakan simbol solidaritas masyarakat",
+          "Sebagai alat legitimasi bagi keberadaan masyarakat"
+        ],
+        answer: 1,
+        explanation: "Tradisi lisan berfungsi sebagai simbol identitas, solidaritas, dan fakta mental, bukan untuk membuktikan keturunan dewa-dewi[span_27](start_span)[span_27](end_span)."
+      },
+      {
+        id: 14,
+        type: "Pilihan Ganda",
+        topic: "tradisi",
+        topicLabel: "3. Tradisi Lisan",
+        prompt: "Yang tidak termasuk contoh praktik pewarisan masyarakat yang belum mengenal tulisan yang masih berlangsung pada masa sekarang adalah...",
+        options: [
+          "Tradisi bercocok tanam di ladang",
+          "Tradisi membuat sesajen",
+          "Tradisi mudik pada hari raya",
+          "Tradisi berlayar tradisional"
+        ],
+        answer: 2,
+        explanation: "Tradisi mudik adalah tradisi sosial keagamaan modern, sedangkan bercocok tanam, sesajen, dan berlayar berakar dari masa lampau[span_28](start_span)[span_28](end_span)."
+      },
+      {
+        id: 15,
+        type: "Pilihan Ganda",
+        topic: "tradisi",
+        topicLabel: "4. Folklor & Cerita Rakyat",
+        prompt: "Cerita prosa rakyat yang dianggap benar-benar terjadi serta dianggap suci oleh yang empunya cerita disebut...",
+        options: [
+          "Mite (Mitos)",
+          "Dongeng",
+          "Legenda",
+          "Hikayat"
+        ],
+        answer: 0,
+        explanation: "Mite atau mitos adalah cerita prosa rakyat yang dianggap suci dan benar-benar terjadi oleh pengikutnya[span_29](start_span)[span_29](end_span)."
+      },
+      {
+        id: 16,
+        type: "Pilihan Ganda",
+        topic: "tradisi",
+        topicLabel: "4. Folklor & Cerita Rakyat",
+        prompt: "Penggolongan legenda dalam folklor meliputi berikut ini, KECUALI...",
+        options: [
+          "Legenda keagamaan",
+          "Legenda perorangan",
+          "Legenda alam gaib",
+          "Legenda pemerintahan kolonial"
+        ],
+        answer: 3,
+        explanation: "Klasifikasi legenda meliputi keagamaan, perorangan, alam gaib, dan setempat[span_30](start_span)[span_30](end_span)."
+      },
+      {
+        id: 17,
+        type: "Pilihan Ganda",
+        topic: "tradisi",
+        topicLabel: "4. Folklor & Cerita Rakyat",
+        prompt: "Cerita rakyat yang termasuk dalam kategori legenda setempat (lokal) adalah...",
+        options: [
+          "Si Manis Jembatan Ancol",
+          "Sangkuriang",
+          "Si Pitung",
+          "Jaka Tarub"
+        ],
+        answer: 1,
+        explanation: "Sangkuriang adalah contoh legenda setempat yang menjelaskan asal-usul Gunung Tangkuban Parahu[span_31](start_span)[span_31](end_span)."
+      },
+      {
+        id: 18,
+        type: "Pilihan Ganda",
+        topic: "tradisi",
+        topicLabel: "4. Folklor & Cerita Rakyat",
+        prompt: "Cerita Si Pitung dari Betawi atau Lutung Kasarung dari Jawa Barat termasuk ke dalam jenis...",
+        options: [
+          "Legenda keagamaan",
+          "Legenda perseorangan",
+          "Legenda setempat",
+          "Legenda alam gaib"
+        ],
+        answer: 2,
+        explanation: "Dalam klasifikasi folklor, cerita-cerita tersebut dikategorikan sebagai legenda setempat[span_32](start_span)[span_32](end_span)."
+      },
+      {
+        id: 19,
+        type: "Pilihan Ganda",
+        topic: "tradisi",
+        topicLabel: "5. Historiografi",
+        prompt: "Penulisan sejarah yang menampilkan dan berfokus pada peran orang-orang besar (raja atau kaum elite) adalah termasuk jenis sejarah...",
+        options: [
+          "Sosial",
+          "Politik",
+          "Ekonomi",
+          "Keluarga"
+        ],
+        answer: 1,
+        explanation: "Sejarah politik umumnya berfokus pada peran tokoh-tokoh besar dan penguasa[span_33](start_span)[span_33](end_span)."
+      },
+      {
+        id: 20,
+        type: "Pilihan Ganda",
+        topic: "tradisi",
+        topicLabel: "4. Folklor & Cerita Rakyat",
+        prompt: "Dongeng binatang yang mengandung ajaran moral bagi kehidupan manusia disebut...",
+        options: [
+          "Hikayat",
+          "Fabel",
+          "Tambo",
+          "Wawacan"
+        ],
+        answer: 1,
+        explanation: "Fabel adalah dongeng yang menampilkan binatang sebagai tokoh dengan pesan moral[span_34](start_span)[span_34](end_span)."
+      },
+      {
+        id: 21,
+        type: "Pilihan Ganda",
+        topic: "tradisi",
+        topicLabel: "4. Folklor & Cerita Rakyat",
+        prompt: "Menurut Kamus Besar Bahasa Indonesia (1990), pengertian folklor adalah...",
+        options: [
+          "Adat istiadat tradisional yang tidak pernah dibukukan sama sekali",
+          "Cerita rakyat yang hanya diwariskan secara tertulis",
+          "Hasil abstraksi pengalaman sosial masyarakat modern",
+          "Seluruh kebudayaan yang diwariskan secara turun-temurun secara lisan atau contoh"
+        ],
+        answer: 3,
+        explanation: "Menurut KBBI, folklor adalah sebagian kebudayaan suatu kolektif yang tersebar dan diwariskan turun-temurun secara lisan atau contoh[span_35](start_span)[span_35](end_span)."
+      },
+      {
+        id: 22,
+        type: "Pilihan Ganda",
+        topic: "tradisi",
+        topicLabel: "4. Folklor & Cerita Rakyat",
+        prompt: "Antropolog yang menggolongkan folklor ke dalam tiga kelompok besar berdasarkan tipenya (lisan, sebagian lisan, dan bukan lisan) adalah...",
+        options: [
+          "Selo Soemardjan",
+          "Taufik Abdullah",
+          "Koentjaraningrat",
+          "James Danandjaya"
+        ],
+        answer: 3,
+        explanation: "James Danandjaya membagi folklor ke dalam tiga kelompok: lisan, setengah lisan, dan bukan lisan[span_36](start_span)[span_36](end_span)."
+      },
+      {
+        id: 23,
+        type: "Pilihan Ganda",
+        topic: "tradisi",
+        topicLabel: "4. Folklor & Cerita Rakyat",
+        prompt: "Yang termasuk ke dalam kelompok folklor lisan di antaranya adalah, KECUALI...",
+        options: [
+          "Bahasa rakyat (logat/dialek)",
+          "Ungkapan tradisional (pepatah)",
+          "Pertanyaan tradisional (teka-teki)",
+          "Permainan rakyat (folkgames)"
+        ],
+        answer: 3,
+        explanation: "Permainan rakyat termasuk dalam kelompok folklor setengah lisan, bukan lisan murni[span_37](start_span)[span_37](end_span)."
+      },
+      {
+        id: 24,
+        type: "Pilihan Ganda",
+        topic: "tradisi",
+        topicLabel: "5. Historiografi",
+        prompt: "Tradisi sejarah tertua masyarakat Indonesia yang sudah mengenal tulisan dapat diketahui dari prasasti...",
+        options: [
+          "Tugu",
+          "Canggal",
+          "Tuk Mas",
+          "Kutai"
+        ],
+        answer: 3,
+        explanation: "Prasasti Yupa dari Kerajaan Kutai merupakan sumber tertulis tertua di Indonesia[span_38](start_span)[span_38](end_span)."
+      },
+      {
+        id: 25,
+        type: "Pilihan Ganda",
+        topic: "tradisi",
+        topicLabel: "5. Historiografi",
+        prompt: "Salah satu bentuk karya sastra zaman Islam yang seringkali berisi dongeng belaka maupun cerita sejarah raja-raja adalah...",
+        options: [
+          "Hikayat",
+          "Serat",
+          "Babad",
+          "Suluk"
+        ],
+        answer: 0,
+        explanation: "Hikayat adalah karya sastra Melayu klasik yang kerap memuat kisah sejarah bercampur unsur istanasentris[span_39](start_span)[span_39](end_span)."
+      },
+      {
+        id: 26,
+        type: "Pilihan Ganda",
+        topic: "tradisi",
+        topicLabel: "5. Historiografi",
+        prompt: "Penulisan sejarah tradisional (masa Hindu-Buddha dan Islam) umumnya sangat menekankan pada konsep...",
+        options: [
+          "Loyalitas pada raja / penguasa",
+          "Pembelaan terhadap hak-hak rakyat kecil",
+          "Pengabdian murni kepada ilmu pengetahuan modern",
+          "Kesetiaan terhadap negara kebangsaan modern"
+        ],
+        answer: 0,
+        explanation: "Historiografi tradisional bersifat rajasentris dan menekankan legitimasi serta kesetiaan kepada raja[span_40](start_span)[span_40](end_span)."
+      },
+      {
+        id: 27,
+        type: "Pilihan Ganda",
+        topic: "tradisi",
+        topicLabel: "5. Historiografi",
+        prompt: "Untuk memperoleh legitimasi kekuasaan, seorang penguasa tradisional menyusun historiografi dengan ciri...",
+        options: [
+          "Etnosentris dan sosiologis",
+          "Istanasentris dan religi-magis",
+          "Rajasentris dan demokratis",
+          "Mitologis dan universal"
+        ],
+        answer: 1,
+        explanation: "Historiografi tradisional bercirikan istanasentris, feodal, serta sarat unsur religi-magis[span_41](start_span)[span_41](end_span)."
+      },
+      {
+        id: 28,
+        type: "Pilihan Ganda",
+        topic: "tradisi",
+        topicLabel: "5. Historiografi",
+        prompt: "Perlawanan rakyat terhadap penguasa asing sering dicap dan dianggap sebagai tindakan pemberontakan. Pandangan ini khas terjadi pada penulisan sejarah masa...",
+        options: [
+          "Hindu-Buddha",
+          "Prasejarah",
+          "Kolonial",
+          "Kemerdekaan"
+        ],
+        answer: 2,
+        explanation: "Historiografi kolonial ditulis dari sudut pandang penjajah, sehingga perlawanan bangsa Indonesia dianggap sebagai pemberontakan[span_42](start_span)[span_42](end_span)."
+      },
+      {
+        id: 29,
+        type: "Pilihan Ganda",
+        topic: "tradisi",
+        topicLabel: "5. Historiografi",
+        prompt: "Sejarawan Indonesia terkemuka yang mendapat julukan sebagai Mpu Sejarawan Indonesia adalah...",
+        options: [
+          "Soekmono",
+          "Koentjaraningrat",
+          "Sartono Kartodirdjo",
+          "Nugroho Notosusanto"
+        ],
+        answer: 2,
+        explanation: "Prof. Dr. Sartono Kartodirdjo dikenal sebagai bapak sejarawan modern Indonesia[span_43](start_span)[span_43](end_span)."
+      },
+
+      // BAGIAN 3: Penelitian & Metodologi Sejarah (No. 30 - 40)[span_44](start_span)[span_44](end_span)[span_45](start_span)[span_45](end_span)[span_46](start_span)[span_46](end_span)
+      {
+        id: 30,
+        type: "Pilihan Ganda",
+        topic: "penelitian",
+        topicLabel: "6. Konsep Berpikir Sejarah",
+        prompt: "Di dalam sejarah, apa yang terjadi pada masa kini tidak terlepas dari apa yang terjadi sebelumnya. Hal ini menunjukkan bahwa di dalam sejarah terdapat proses...",
+        options: [
+          "Kontinuitas (kesinambungan)",
+          "Diskontinuitas",
+          "Heuristik",
+          "Verifikasi"
+        ],
+        answer: 0,
+        explanation: "Kontinuitas menunjukkan bahwa peristiwa masa kini merupakan kesinambungan dari masa lalu[span_47](start_span)[span_47](end_span)."
+      },
+      {
+        id: 31,
+        type: "Pilihan Ganda",
+        topic: "penelitian",
+        topicLabel: "7. Metodologi Penelitian Sejarah",
+        prompt: "Urutan langkah-langkah dalam penelitian sejarah yang benar adalah...",
+        options: [
+          "Heuristik, verifikasi, interpretasi, pemilihan topik, historiografi",
+          "Pemilihan topik, verifikasi, heuristik, interpretasi, historiografi",
+          "Pemilihan topik, heuristik, verifikasi, interpretasi, historiografi",
+          "Historiografi, heuristik, verifikasi, interpretasi, pemilihan topik"
+        ],
+        answer: 2,
+        explanation: "Tahapan penelitian sejarah berurutan dari pemilihan topik, heuristik, verifikasi, interpretasi, hingga historiografi[span_48](start_span)[span_48](end_span)."
+      },
+      {
+        id: 32,
+        type: "Pilihan Ganda",
+        topic: "penelitian",
+        topicLabel: "7. Metodologi Penelitian Sejarah",
+        prompt: "Yang dimaksud dengan interpretasi dalam metode penelitian sejarah adalah...",
+        options: [
+          "Kegiatan penafsiran sumber-sumber sejarah yang telah diseleksi untuk disusun sebagai fakta",
+          "Kegiatan mengumpulkan dokumen kuno di perpustakaan",
+          "Kegiatan menguji keaslian fisik bahan dokumen",
+          "Penulisan laporan akhir kisah sejarah"
+        ],
+        answer: 0,
+        explanation: "Interpretasi adalah tahap penafsiran makna keterkaitan antar-fakta sejarah secara objektif[span_49](start_span)[span_49](end_span)."
+      },
+      {
+        id: 33,
+        type: "Pilihan Ganda",
+        topic: "penelitian",
+        topicLabel: "7. Metodologi Penelitian Sejarah",
+        prompt: "Kegiatan menilai keaslian dan keabsahan suatu sumber sejarah dinamakan...",
+        options: [
+          "Heuristik",
+          "Verifikasi (Kritik Sumber)",
+          "Interpretasi",
+          "Historiografi"
+        ],
+        answer: 1,
+        explanation: "Verifikasi atau kritik sumber adalah pengujian keaslian (eksternal) dan kredibilitas (internal) sumber[span_50](start_span)[span_50](end_span)."
+      },
+      {
+        id: 34,
+        type: "Pilihan Ganda",
+        topic: "penelitian",
+        topicLabel: "7. Metodologi Penelitian Sejarah",
+        prompt: "Peristiwa berikut yang BUKAN merupakan langkah-langkah utama dalam penelitian sejarah adalah...",
+        options: [
+          "Mencari sumber sejarah",
+          "Menilai keaslian sumber sejarah",
+          "Menyeleksi sumber sejarah",
+          "Mempublikasikan sumber secara komersial"
+        ],
+        answer: 3,
+        explanation: "Langkah penelitian meliputi pencarian, penilaian, seleksi, dan penulisan, bukan publikasi komersial[span_51](start_span)[span_51](end_span)."
+      },
+      {
+        id: 35,
+        type: "Pilihan Ganda",
+        topic: "penelitian",
+        topicLabel: "7. Metodologi Penelitian Sejarah",
+        prompt: "Jasmine berkunjung ke perpustakaan daerah untuk mengumpulkan sumber-sumber sejarah seputar peralihan kekuasaan Orde Baru ke Reformasi. Kegiatan Jasmine disebut tahap...",
+        options: [
+          "Heuristik",
+          "Historiografi",
+          "Ekskavasi",
+          "Verifikasi"
+        ],
+        answer: 0,
+        explanation: "Mencari dan mengumpulkan sumber sejarah di perpustakaan/arsip disebut tahap heuristik[span_52](start_span)[span_52](end_span)."
+      },
+      {
+        id: 36,
+        type: "Pilihan Ganda",
+        topic: "penelitian",
+        topicLabel: "7. Metodologi Penelitian Sejarah",
+        prompt: "Ketika melakukan kritik eksternal sumber sejarah, muncul pertanyaan: 'Apakah sumber itu masih asli dan utuh atau sudah dipalsukan?'. Persoalan ini menyangkut...",
+        options: [
+          "Autentisitas",
+          "Kredibilitas",
+          "Integritas moral",
+          "Reliabilitas"
+        ],
+        answer: 0,
+        explanation: "Kritik eksternal menguji keaslian fisik sumber (autentisitas)[span_53](start_span)[span_53](end_span)."
+      },
+      {
+        id: 37,
+        type: "Pilihan Ganda",
+        topic: "penelitian",
+        topicLabel: "7. Metodologi Penelitian Sejarah",
+        prompt: "Seorang sejarawan menguji kesesuaian tanggal pembuatan dokumen dengan isi teks dokumen tersebut. Hal ini dilakukan untuk melihat...",
+        options: [
+          "Otentisitas sumber",
+          "Kredibilitas isi",
+          "Kesalahan narasi",
+          "Kesalahan heuristik"
+        ],
+        answer: 0,
+        explanation: "Pengujian fisik dan tanggal dokumen merupakan bagian dari pengujian otentisitas[span_54](start_span)[span_54](end_span)."
+      },
+      {
+        id: 38,
+        type: "Pilihan Ganda",
+        topic: "penelitian",
+        topicLabel: "7. Metodologi Penelitian Sejarah",
+        prompt: "Cara penentuan usia suatu benda peninggalan budaya berdasarkan lapisan tanah tempat benda tersebut ditemukan disebut...",
+        options: [
+          "Tipologi",
+          "Geologi",
+          "Stratigrafi",
+          "Paleografi"
+        ],
+        answer: 2,
+        explanation: "Stratigrafi adalah metode penanggalan berdasarkan lapisan tanah (stratifikasi)[span_55](start_span)[span_55](end_span)."
+      },
+      {
+        id: 39,
+        type: "Pilihan Ganda",
+        topic: "penelitian",
+        topicLabel: "7. Metodologi Penelitian Sejarah",
+        prompt: "Dalam teknik penulisan sejarah diperlukan ilmu bantu epigrafi, yaitu ilmu yang khusus mempelajari tentang...",
+        options: [
+          "Peninggalan purbakala secara umum",
+          "Prasasti",
+          "Fosil manusia purba",
+          "Aksara dan mata uang kuno"
+        ],
+        answer: 1,
+        explanation: "Epigrafi adalah ilmu bantu sejarah yang mempelajari tulisan kuno pada prasasti[span_56](start_span)[span_56](end_span)."
+      },
+      {
+        id: 40,
+        type: "Pilihan Ganda",
+        topic: "penelitian",
+        topicLabel: "7. Metodologi Penelitian Sejarah",
+        prompt: "Keterangan lisan yang didapat secara langsung dari pelaku ataupun saksi mata suatu peristiwa yang terjadi di masa lalu dikategorikan sebagai...",
+        options: [
+          "Sumber tertulis",
+          "Artefak",
+          "Sumber primer",
+          "Sumber sekunder"
+        ],
+        answer: 2,
+        explanation: "Keterangan langsung dari pelaku atau saksi sejarah merupakan sumber primer[span_57](start_span)[span_57](end_span)[span_58](start_span)[span_58](end_span)."
+      }
+    ];
+
+    const state = {
+      filter: "all",
+      currentIndex: 0,
+      answers: {}
+    };
+
+    const el = {
+      hudCorrect: document.getElementById("hudCorrect"),
+      hudWrong: document.getElementById("hudWrong"),
+      hudScore: document.getElementById("hudScore"),
+      progressText: document.getElementById("progressText"),
+      gradeLabel: document.getElementById("gradeLabel"),
+      progressBar: document.getElementById("progressBar"),
+      filterBar: document.getElementById("filterBar"),
+      questionCard: document.getElementById("questionCard"),
+      qNum: document.getElementById("qNum"),
+      qType: document.getElementById("qType"),
+      qTopic: document.getElementById("qTopic"),
+      qPrompt: document.getElementById("qPrompt"),
+      optionsList: document.getElementById("optionsList"),
+      feedbackBox: document.getElementById("feedbackBox"),
+      feedbackTitle: document.getElementById("feedbackTitle"),
+      feedbackDesc: document.getElementById("feedbackDesc"),
+      prevBtn: document.getElementById("prevBtn"),
+      nextBtn: document.getElementById("nextBtn"),
+      qGrid: document.getElementById("qGrid"),
+      resetBtn: document.getElementById("resetBtn"),
+      summaryToggleBtn: document.getElementById("summaryToggleBtn"),
+      summaryCard: document.getElementById("summaryCard"),
+      sumScore100: document.getElementById("sumScore100"),
+      sumRatio: document.getElementById("sumRatio"),
+      sumPredicate: document.getElementById("sumPredicate"),
+      topicBreakdown: document.getElementById("topicBreakdown")
+    };
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    function getFilteredQuestions() {
+      if (state.filter === "all") return QUESTIONS;
+      return QUESTIONS.filter((q) => q.topic === state.filter);
+    }
+
+    function computeStats() {
+      const total = QUESTIONS.length;
+      let correct = 0;
+      let wrong = 0;
+
+      for (const q of QUESTIONS) {
+        if (state.answers[q.id] !== undefined) {
+          if (state.answers[q.id] === q.answer) correct++;
+          else wrong++;
+        }
+      }
+
+      const answered = correct + wrong;
+      const score100 = Number(((correct / total) * 100).toFixed(1));
+      const pctAnswered = Math.round((answered / total) * 100);
+
+      let predicate = "Perlu Latihan Lanjut";
+      if (answered === 0) predicate = "Belum Mulai";
+      else if (score100 >= 85) predicate = "Sangat Baik";
+      else if (score100 >= 75) predicate = "Tercapai (KKTP)";
+      else if (score100 >= 60) predicate = "Cukup";
+
+      return { total, correct, wrong, answered, score100, pctAnswered, predicate };
+    }
+
+    function renderFilters() {
+      el.filterBar.innerHTML = "";
+      TOPICS.forEach((t) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-btn" + (state.filter === t.id ? " active" : "");
+        btn.textContent = t.label;
+        btn.addEventListener("click", () => {
+          state.filter = t.id;
+          state.currentIndex = 0;
+          render();
+        });
+        el.filterBar.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      const list = getFilteredQuestions();
+      if (state.currentIndex >= list.length) state.currentIndex = 0;
+      const q = list[state.currentIndex];
+      const globalIndex = QUESTIONS.findIndex((item) => item.id === q.id);
+
+      el.qNum.textContent = `Soal #${globalIndex + 1} (${state.currentIndex + 1}/${list.length})`;
+      el.qType.textContent = q.type;
+      el.qTopic.textContent = q.topicLabel;
+      el.qPrompt.textContent = q.prompt;
+
+      const chosen = state.answers[q.id];
+      const hasAnswered = chosen !== undefined;
+
+      el.optionsList.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.disabled = hasAnswered;
+
+        if (hasAnswered) {
+          if (idx === q.answer) {
+            btn.classList.add("correct");
+          } else if (idx === chosen && chosen !== q.answer) {
+            btn.classList.add("wrong");
+          } else {
+            btn.classList.add("dimmed");
+          }
+        }
+
+        const keySpan = document.createElement("span");
+        keySpan.className = "opt-key";
+        keySpan.textContent = LETTERS[idx];
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = optText;
+
+        btn.appendChild(keySpan);
+        btn.appendChild(textSpan);
+
+        btn.addEventListener("click", () => {
+          state.answers[q.id] = idx;
+          render();
+        });
+
+        el.optionsList.appendChild(btn);
+      });
+
+      if (hasAnswered) {
+        const isRight = chosen === q.answer;
+        el.feedbackBox.className = "feedback-box show " + (isRight ? "is-correct" : "is-wrong");
+        el.feedbackTitle.textContent = isRight
+          ? "BENAR — Jawaban kamu tepat!"
+          : `SALAH — Kunci jawaban yang benar adalah ${LETTERS[q.answer]}.`;
+        el.feedbackDesc.textContent = q.explanation;
+      } else {
+        el.feedbackBox.className = "feedback-box";
+        el.feedbackTitle.textContent = "";
+        el.feedbackDesc.textContent = "";
+      }
+
+      el.prevBtn.disabled = state.currentIndex === 0;
+      el.nextBtn.disabled = state.currentIndex === list.length - 1;
+    }
+
+    function renderGrid() {
+      const list = getFilteredQuestions();
+      el.qGrid.innerHTML = "";
+
+      list.forEach((q, idx) => {
+        const globalIdx = QUESTIONS.findIndex((item) => item.id === q.id);
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "q-dot";
+        dot.textContent = globalIdx + 1;
+
+        if (idx === state.currentIndex) dot.classList.add("current");
+        if (state.answers[q.id] !== undefined) {
+          dot.classList.add(state.answers[q.id] === q.answer ? "ans-ok" : "ans-err");
+        }
+
+        dot.addEventListener("click", () => {
+          state.currentIndex = idx;
+          renderQuestion();
+          renderGrid();
+        });
+
+        el.qGrid.appendChild(dot);
+      });
+    }
+
+    function renderHudAndSummary() {
+      const stats = computeStats();
+      el.hudCorrect.textContent = `${stats.correct}/${stats.total}`;
+      el.hudWrong.textContent = `${stats.wrong}`;
+      el.hudScore.textContent = `${stats.score100} / 100`;
+
+      el.progressText.textContent = `Dijawab: ${stats.answered} dari ${stats.total} soal (${stats.pctAnswered}%)`;
+      el.gradeLabel.textContent = `Perbandingan Nilai: ${stats.score100} / 100`;
+      el.progressBar.style.width = `${stats.pctAnswered}%`;
+
+      el.sumScore100.textContent = `${stats.score100} / 100`;
+      el.sumRatio.textContent = `${stats.correct} Benar • ${stats.wrong} Salah`;
+      el.sumPredicate.textContent = stats.predicate;
+
+      el.topicBreakdown.innerHTML = "";
+      TOPICS.filter((t) => t.id !== "all").forEach((t) => {
+        const items = QUESTIONS.filter((q) => q.topic === t.id);
+        const rightCount = items.filter((q) => state.answers[q.id] === q.answer).length;
+        const doneCount = items.filter((q) => state.answers[q.id] !== undefined).length;
+        const topicScore = ((rightCount / items.length) * 100).toFixed(0);
+
+        const row = document.createElement("div");
+        row.className = "topic-row";
+        row.innerHTML = `
+          <span>${t.label}</span>
+          <span class="mono"><strong>${rightCount}/${items.length}</strong> (${doneCount} dijawab • ${topicScore}/100)</span>
+        `;
+        el.topicBreakdown.appendChild(row);
+      });
+    }
+
+    function render() {
+      renderFilters();
+      renderQuestion();
+      renderGrid();
+      renderHudAndSummary();
+    }
+
+    el.prevBtn.addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion();
+        renderGrid();
+      }
+    });
+
+    el.nextBtn.addEventListener("click", () => {
+      const list = getFilteredQuestions();
+      if (state.currentIndex < list.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+        renderGrid();
+      }
+    });
+
+    el.summaryToggleBtn.addEventListener("click", () => {
+      el.summaryCard.classList.toggle("show");
+      if (el.summaryCard.classList.contains("show")) {
+        el.summaryCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+
+    el.resetBtn.addEventListener("click", () => {
+      state.answers = {};
+      state.currentIndex = 0;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
